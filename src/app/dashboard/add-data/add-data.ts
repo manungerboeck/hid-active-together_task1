@@ -1,11 +1,26 @@
 import { Component, inject } from '@angular/core';
+import { formatDate } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { provideNativeDateAdapter } from '@angular/material/core';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
 import { Store } from '../../shared/store';
 import { Backend } from '../../shared/backend';
 
 @Component({
   selector: 'app-add-data',
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatDatepickerModule,
+    MatCheckboxModule,
+    MatSelectModule,
+  ],
+  providers: [provideNativeDateAdapter()],
   templateUrl: './add-data.html',
   styleUrl: './add-data.scss',
 })
@@ -18,15 +33,21 @@ export class AddData {
   ngOnInit() {
     this.signupForm = this.fb.group({
       name: ['', Validators.required],
-      birthdate: ['', Validators.required],
+      birthdate: [null, Validators.required],
+      email: [''],
+      newsletter: [false],
       courseId: ['', Validators.required],
     });
   }
 
   onSubmit() {
     if (this.signupForm.valid) {
-      console.log("Is valid");
-      this.backend.addRegistration(this.signupForm.value);
+      console.log('Is valid');
+      const { birthdate } = this.signupForm.value;
+      this.backend.addRegistration({
+        ...this.signupForm.value,
+        birthdate: birthdate && formatDate(birthdate, 'yyyy-MM-dd', 'en-US'),
+      });
     }
   }
 }

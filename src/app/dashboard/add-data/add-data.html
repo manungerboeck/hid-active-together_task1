@@ -1,32 +1,66 @@
 <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
   <h2>Zum Kurs anmelden!</h2>
 
-  <mat-form-field>
+  <mat-form-field appearance="outline">
     <mat-label>Name</mat-label>
     <input matInput formControlName="name" />
+    <mat-error>
+      @if (signupForm.hasError('required', 'name')) {
+        Bitte gib deinen Namen ein.
+      } @else if (signupForm.hasError('minlength', 'name')) {
+        Mindestens {{ signupForm.getError('minlength', 'name').requiredLength }} Zeichen eingeben.
+      } @else if (signupForm.hasError('maxlength', 'name')) {
+        Höchstens {{ signupForm.getError('maxlength', 'name').requiredLength }} Zeichen erlaubt.
+      }
+    </mat-error>
   </mat-form-field>
 
-  <mat-form-field>
+  <mat-form-field appearance="outline">
     <mat-label>Geburtsdatum</mat-label>
-    <input matInput [matDatepicker]="birthdatePicker" formControlName="birthdate" />
+    <input
+      matInput
+      [matDatepicker]="birthdatePicker"
+      [min]="minBirthdate"
+      [max]="maxBirthdate"
+      formControlName="birthdate"
+    />
     <mat-datepicker-toggle matIconSuffix [for]="birthdatePicker"></mat-datepicker-toggle>
     <mat-datepicker #birthdatePicker></mat-datepicker>
+    <mat-error>
+      @if (signupForm.hasError('matDatepickerParse', 'birthdate')) {
+        Ungültiges Datum (Format: MM/TT/JJJJ).
+      } @else if (signupForm.hasError('required', 'birthdate')) {
+        Bitte gib dein Geburtsdatum ein.
+      } @else if (signupForm.hasError('matDatepickerMax', 'birthdate')) {
+        Das Datum darf nicht in der Zukunft liegen.
+      } @else if (signupForm.hasError('matDatepickerMin', 'birthdate')) {
+        Das Datum liegt mehr als 120 Jahre zurück.
+      }
+    </mat-error>
   </mat-form-field>
 
-  <mat-form-field>
+  <mat-form-field appearance="outline">
     <mat-label>E-Mail</mat-label>
     <input matInput type="email" formControlName="email" />
+    <mat-error>
+      @if (signupForm.hasError('required', 'email')) {
+        Bitte gib deine E-Mail-Adresse ein.
+      } @else if (signupForm.hasError('email', 'email')) {
+        Bitte gib eine gültige E-Mail-Adresse ein.
+      }
+    </mat-error>
   </mat-form-field>
 
   <mat-checkbox formControlName="newsletter">Newsletter für neue Kursangebote</mat-checkbox>
 
-  <mat-form-field>
+  <mat-form-field appearance="outline">
     <mat-label>Kurs</mat-label>
     <mat-select formControlName="courseId">
       @for (course of store.courses(); track course.id) {
         <mat-option [value]="course.id">{{ course.name }}</mat-option>
       }
     </mat-select>
+    <mat-error>Bitte wähle einen Kurs aus.</mat-error>
   </mat-form-field>
 
   <button type="submit">Erfassen</button>

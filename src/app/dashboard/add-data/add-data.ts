@@ -29,12 +29,18 @@ export class AddData {
   public store = inject(Store);
   private backend = inject(Backend);
   public signupForm: any;
+  public maxBirthdate = new Date();
+  public minBirthdate = new Date(
+    this.maxBirthdate.getFullYear() - 120,
+    this.maxBirthdate.getMonth(),
+    this.maxBirthdate.getDate(),
+  );
 
   ngOnInit() {
     this.signupForm = this.fb.group({
-      name: ['', Validators.required],
+      name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(50)]],
       birthdate: [null, Validators.required],
-      email: [''],
+      email: ['', [Validators.required, Validators.email]],
       newsletter: [false],
       courseId: ['', Validators.required],
     });

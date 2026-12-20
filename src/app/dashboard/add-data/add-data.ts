@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { provideNativeDateAdapter } from '@angular/material/core';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -9,6 +8,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { Store } from '../../shared/store';
 import { Backend } from '../../shared/backend';
+import { provideGermanDateAdapter } from '../../shared/german-date-adapter';
 
 @Component({
   selector: 'app-add-data',
@@ -20,7 +20,7 @@ import { Backend } from '../../shared/backend';
     MatCheckboxModule,
     MatSelectModule,
   ],
-  providers: [provideNativeDateAdapter()],
+  providers: [provideGermanDateAdapter()],
   templateUrl: './add-data.html',
   styleUrl: './add-data.scss',
 })

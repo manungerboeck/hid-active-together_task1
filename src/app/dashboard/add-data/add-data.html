@@ -28,7 +28,7 @@
     <mat-datepicker #birthdatePicker></mat-datepicker>
     <mat-error>
       @if (signupForm.hasError('matDatepickerParse', 'birthdate')) {
-        Ungültiges Datum (Format: MM/TT/JJJJ).
+        Ungültiges Datum (Format: TT.MM.JJJJ).
       } @else if (signupForm.hasError('required', 'birthdate')) {
         Bitte gib dein Geburtsdatum ein.
       } @else if (signupForm.hasError('matDatepickerMax', 'birthdate')) {

@@ -1,32 +1,56 @@
-<table>
-  <tr>
-    <th>Kurs</th>
-    <th>Veranstaltungsort</th>
-    <th>Adresse des Veranstaltungsortes</th>
-    <th>Öffentlich erreichbar?</th>
-    <th>Kursleiter</th>
-    <th>Alle Termine</th>
-  </tr>
-  @for (course of store.courses(); track $index) {
-    <tr>
-      <td>{{ course.name }}</td>
-      <td>{{ course.eventLocation.name }}</td>
-      <td>{{ course.eventLocation.address }}</td>
-      <td>{{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}</td>
-      <td>{{ course.instructor }}</td>
-      <td>
-        <ul>
-          @for (date of course.dates; track $index) {
-            <li>
-              <span>{{ date.begin | date: "MMM dd, yyyy 'um' hh:mm a" }}</span> -
-              <span>{{ date.end | date: "MMM dd, yyyy 'um' hh:mm a" }}</span>
-            </li>
-          }
-        </ul>
-      </td>
-    </tr>
-  }
-</table>
+<div class="container-fluid course-grid">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10" role="table" aria-label="Kurse">
+      <div class="d-none d-lg-block" role="rowgroup">
+        <div class="row gx-2 gx-xl-3 align-items-lg-center course-header" role="row">
+          <div class="col-lg-2" role="columnheader">Kurs</div>
+          <div class="col-lg" role="columnheader">Veranstaltungs&shy;ort</div>
+          <div class="col-lg-2" role="columnheader">Adresse des Veranstaltungs&shy;ortes</div>
+          <div class="col-lg" role="columnheader">Öffentlich erreichbar?</div>
+          <div class="col-lg" role="columnheader">Kursleiter</div>
+          <div class="col-lg-3" role="columnheader">Alle Termine</div>
+        </div>
+      </div>
+      <div role="rowgroup">
+        @for (course of store.courses(); track $index) {
+          <div class="row gx-2 gx-xl-3 align-items-lg-center course-row" role="row">
+            <div class="col-12 col-lg-2 course-name" role="cell">
+              <span class="d-lg-none field-label">Kurs</span>
+              {{ course.name }}
+            </div>
+            <div class="col-12 col-lg" role="cell">
+              <span class="d-lg-none field-label">Veranstaltungsort</span>
+              {{ course.eventLocation.name }}
+            </div>
+            <div class="col-12 col-lg-2" role="cell">
+              <span class="d-lg-none field-label">Adresse des Veranstaltungsortes</span>
+              {{ course.eventLocation.address }}
+            </div>
+            <div class="col-12 col-lg" role="cell">
+              <span class="d-lg-none field-label">Öffentlich erreichbar?</span>
+              {{ course.eventLocation.venueByPublicTansport == true ? 'Ja' : 'Nein' }}
+            </div>
+            <div class="col-12 col-lg" role="cell">
+              <span class="d-lg-none field-label">Kursleiter</span>
+              {{ course.instructor }}
+            </div>
+            <div class="col-12 col-lg-3 course-dates" role="cell">
+              <span class="d-lg-none field-label">Alle Termine</span>
+              <ul>
+                @for (date of course.dates; track $index) {
+                  <li>
+                    <span>{{ date.begin | date: 'dd.MM.yyyy, HH:mm' }}</span> –
+                    <span>{{ date.end | date: 'dd.MM.yyyy, HH:mm' }}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
 
 <h1>Alle Anmeldungen</h1>
 <table>

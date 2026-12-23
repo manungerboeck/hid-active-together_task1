@@ -1,8 +1,8 @@
-<div class="container-fluid course-grid">
+<div class="container-fluid data-grid">
   <div class="row justify-content-center">
     <div class="col-12 col-lg-10" role="table" aria-label="Kurse">
       <div class="d-none d-lg-block" role="rowgroup">
-        <div class="row gx-2 gx-xl-3 align-items-lg-center course-header" role="row">
+        <div class="row gx-2 gx-xl-3 align-items-lg-center grid-header" role="row">
           <div class="col-lg-2" role="columnheader">Kurs</div>
           <div class="col-lg" role="columnheader">Veranstaltungs&shy;ort</div>
           <div class="col-lg-2" role="columnheader">Adresse des Veranstaltungs&shy;ortes</div>
@@ -13,8 +13,8 @@
       </div>
       <div role="rowgroup">
         @for (course of store.courses(); track $index) {
-          <div class="row gx-2 gx-xl-3 align-items-lg-center course-row" role="row">
-            <div class="col-12 col-lg-2 course-name" role="cell">
+          <div class="row gx-2 gx-xl-3 align-items-lg-center grid-row course-row" role="row">
+            <div class="col-12 col-lg-2 row-title" role="cell">
               <span class="d-lg-none field-label">Kurs</span>
               {{ course.name }}
             </div>
@@ -53,21 +53,34 @@
 </div>
 
 <h1>Alle Anmeldungen</h1>
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Geburtsdatum</th>
-      <th>Kurs</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for(registration of store.registrations(); track $index) {
-    <tr>
-      <td>{{ registration.name }}</td>
-      <td>{{ registration.birthdate }}</td>
-      <td>{{ registration.course?.name }}</td>
-    </tr>
-    }
-  </tbody>
-</table>
+<div class="container-fluid data-grid">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10" role="table" aria-label="Alle Anmeldungen">
+      <div class="d-none d-lg-block" role="rowgroup">
+        <div class="row gx-2 gx-xl-3 align-items-lg-center grid-header" role="row">
+          <div class="col-lg" role="columnheader">Name</div>
+          <div class="col-lg" role="columnheader">Geburtsdatum</div>
+          <div class="col-lg" role="columnheader">Kurs</div>
+        </div>
+      </div>
+      <div role="rowgroup">
+        @for (registration of store.registrations(); track $index) {
+          <div class="row gx-2 gx-xl-3 align-items-lg-center grid-row registration-row" role="row">
+            <div class="col-12 col-lg row-title" role="cell">
+              <span class="d-lg-none field-label">Name</span>
+              {{ registration.name }}
+            </div>
+            <div class="col-12 col-lg" role="cell">
+              <span class="d-lg-none field-label">Geburtsdatum</span>
+              {{ registration.birthdate | date: 'dd.MM.yyyy' }}
+            </div>
+            <div class="col-12 col-lg" role="cell">
+              <span class="d-lg-none field-label">Kurs</span>
+              {{ registration.course?.name }}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

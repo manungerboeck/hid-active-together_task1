@@ -1,0 +1,7 @@
+# Technologiebegründung: Bootstrap Grid statt CSS Grid
+
+Für die Kurs- und die Anmeldungs-Tabelle wird das Bootstrap Grid verwendet, weil die Anforderungen direkt seinem 12-Spalten-Raster entsprechen. „10 von 12 Spalten, horizontal zentriert“ am Desktop und „volle Breite“ mobil lassen sich mit den Klassen `col-12 col-lg-10` und `justify-content-center` ohne eigenes Layout-CSS umsetzen. Die Trennung zwischen Desktop und Mobil übernimmt der vordefinierte Breakpoint `lg` (ab 992 px), an dem auch die Kopfzeile (`d-none d-lg-block`) und die mobilen Feld-Labels (`d-lg-none`) umschalten. Die feste Zeilenhöhe am Desktop ist dagegen eigenes CSS in `data.scss`, weil Bootstrap dafür keine Klasse mitbringt.
+
+In der `angular.json` ist unter `styles` nur `bootstrap-grid.min.css` eingebunden, also Raster und Layout-Hilfsklassen, aber keine Bootstrap-Komponenten, kein Reboot und kein JavaScript. Dadurch überschreibt Bootstrap keine Stile von Angular Material: Bootstrap ist für die Anordnung zuständig, Material für Formularfelder, Buttons, Farben und Schriften.
+
+Mit CSS Grid wäre keine zusätzliche Bibliothek nötig, dafür müssten Raster (`grid-template-columns: repeat(12, 1fr)`), Zentrierung (`grid-column: 2 / span 10`) und Media Queries selbst geschrieben und gepflegt werden. Seine Stärke sind zweidimensionale Layouts, bei denen Zeilen und Spalten gemeinsam gesteuert werden. Hier werden nur einzelne Zeilen in Spalten aufgeteilt, dafür reicht das auf Flexbox basierende Bootstrap Grid aus.

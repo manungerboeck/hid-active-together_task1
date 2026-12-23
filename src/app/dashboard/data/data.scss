@@ -1,22 +1,22 @@
-.course-grid {
+.data-grid {
   // bootstrap-grid sets border-box only on columns, not on containers.
   box-sizing: border-box;
 }
 
-.course-header {
+.grid-header {
   background-color: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
   font: var(--mat-sys-label-large);
 }
 
-.course-row {
+.grid-row {
   box-sizing: border-box;
   row-gap: 8px;
   padding: 16px 0;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
 
-.course-name {
+.row-title {
   font-weight: 500;
 }
 
@@ -42,15 +42,27 @@
   }
 }
 
+// Names are free text: break long words instead of shifting the columns.
+.registration-row {
+  overflow-wrap: anywhere;
+}
+
 // Bootstrap breakpoint lg
 @media (min-width: 992px) {
-  .course-header {
+  .grid-header {
     height: 72px;
+  }
+
+  .grid-row {
+    padding: 0;
   }
 
   .course-row {
     height: 120px;
-    padding: 0;
+  }
+
+  .registration-row {
+    height: 64px;
   }
 
   // Scroll instead of overlapping the next row if a course has many dates.
